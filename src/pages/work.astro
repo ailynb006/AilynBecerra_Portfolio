@@ -1,0 +1,124 @@
+---
+import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import workItems from "../data/work.json";
+
+const technicalProjects = workItems.filter((item) => item.section === "projects");
+const workExperience = workItems.filter((item) => item.section === "experience");
+const communityInvolvement = workItems.filter((item) => item.section === "community");
+---
+<!DOCTYPE html>
+<html lang="en">
+	<Head title="Work" />
+	<body>
+		<Header/>
+
+    	<main>
+            <a href="/cookie-scaler">Check out my cookie recipe scaler &hearts;</a>
+            <h1>Work</h1>
+
+            <!--Web Component for spotlight-->
+            <section aria-labelledby="spotlight-section-heading">
+                <div class="spotlight-toolbar">
+                    <h2 id="spotlight-section-heading">Quick-Scan Overview</h2>
+                    <label for="spotlight-mode-select">Spotlight Density</label>
+                    <select
+                        id="spotlight-mode-select"
+                        data-spotlight-control
+                        data-target-id="work-recruiter-spotlight"
+                    >
+                        <option value="compact">Compact</option>
+                        <option value="detailed">Detailed</option>
+                    </select>
+                </div>
+
+                <recruiter-spotlight
+                    id="work-recruiter-spotlight"
+                    username="ailynb006"
+                    mode="compact"
+                >
+                <noscript>
+                    <p>
+                        Interactive GitHub spotlight requires JavaScript. Browse the full sections below
+                        or visit <a href="/resume">Resume</a> for a quick summary of experience and skills.
+                    </p>
+                </noscript>
+                </recruiter-spotlight>
+            </section>
+
+            <section aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Technical Projects</h2>
+                {technicalProjects.map((item) => (
+                <article>
+                    {item.image?.src && (
+                    <img src={item.image.src} alt={item.image.alt || item.title} />
+                    )}
+                    <h3>{item.title}</h3>
+                    <p>
+                    <strong>{item.role}</strong>
+                    {item.organization ? ` · ${item.organization}` : ""}
+                    {item.date ? ` · ${item.date}` : ""}
+                    </p>
+                    <p>{item.summary}</p>
+                    <a href={`/work/${item.slug}/`}>View details</a>
+                    {item.url && (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        {item.linkLabel || "External link"}
+                    </a>
+                    )}
+                </article>
+                ))}
+            </section>
+
+            <section aria-labelledby="experience-heading">
+                <h2 id="experience-heading">Work Experience</h2>
+                {workExperience.map((item) => (
+                <article>
+                    {item.image?.src && (
+                    <img src={item.image.src} alt={item.image.alt || item.title} />
+                    )}
+                <h3>{item.title}</h3>
+                    <p>
+                    <strong>{item.role}</strong>
+                    {item.organization ? ` · ${item.organization}` : ""}
+                    {item.date ? ` · ${item.date}` : ""}
+                    </p>
+                    <p>{item.summary}</p>
+                    <a href={`/work/${item.slug}/`}>View details</a>
+                    {item.url && (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        {item.linkLabel || "External link"}
+                    </a>
+                    )}
+                </article>
+                ))}
+            </section>
+
+            <section aria-labelledby="community-heading">
+                <h2 id="community-heading">Campus Org / Community Involvement</h2>
+                {communityInvolvement.map((item) => (
+                <article>
+                    {item.image?.src && (
+                    <img src={item.image.src} alt={item.image.alt || item.title} />
+                    )}
+                    <h3>{item.title}</h3>
+                    <p>
+                    <strong>{item.role}</strong>
+                    {item.organization ? ` · ${item.organization}` : ""}
+                    {item.date ? ` · ${item.date}` : ""}
+                    </p>
+                    <p>{item.summary}</p>
+                    <a href={`/work/${item.slug}/`}>View details</a>
+                    {item.url && (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        {item.linkLabel || "External link"}
+                    </a>
+                    )}
+                </article>
+                ))}
+            </section>
+        </main>
+		<Footer />
+	</body>
+</html>
